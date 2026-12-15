@@ -1,13 +1,14 @@
 import { Component, Inject, Renderer2, PLATFORM_ID, OnInit } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from './services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, CommonModule],
+  imports: [RouterOutlet, RouterLink, CommonModule, NgbCollapseModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -16,6 +17,7 @@ export class AppComponent implements OnInit {
 
   isDarkMode = false;
   isLoggedIn = false;
+  isNavbarCollapsed = true;
   // isDarkMode = true; // Hard coded dark mode
 
   constructor(
