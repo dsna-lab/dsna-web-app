@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { StackVisualizationService, StateResponse } from '../../services/stack-visualization.service';
+import { FlashOnChangeDirective } from '../../directives/flash-on-change.directive';
 
 @Component({
   selector: 'app-stack',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FlashOnChangeDirective],
   templateUrl: './stack.component.html',
   styleUrl: './stack.component.css'
 })

@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 
 import { ArrayStateResponse, ArrayVisualizationService } from '../../services/array-visualization.service';
+import { FlashOnChangeDirective } from '../../directives/flash-on-change.directive';
 
 @Component({
   selector: 'app-array-crud',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FlashOnChangeDirective],
   templateUrl: './array-crud.component.html',
   styleUrl: './array-crud.component.css'
 })

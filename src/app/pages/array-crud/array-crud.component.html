@@ -106,8 +106,13 @@
 
   <section class="array-panel dsna-panel" aria-label="Array visualization">
     <div class="array-container">
+      <p class="array-caption dsna-eyebrow">Array index / value</p>
       <div class="array-row">
-        <div *ngFor="let value of state; index as i; trackBy: trackByIndex" class="array-cell">
+        <div
+          *ngFor="let value of state; index as i; trackBy: trackByIndex"
+          class="array-cell"
+          [appFlashOnChange]="value"
+        >
           <div class="index">{{ i }}</div>
           <div class="value">{{ value }}</div>
         </div>

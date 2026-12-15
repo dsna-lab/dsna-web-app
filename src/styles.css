@@ -15,9 +15,70 @@ body, html {
   padding: 0;
   background-color: var(--dsna-surface); /* Default light background */
   color: var(--dsna-on-surface); /* Default light text */
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 body.dark-mode, html.dark-mode {
   background-color: var(--dsna-surface); /* Dark background */
   color: var(--dsna-on-surface); /* Dark text */
+}
+
+a {
+  color: var(--dsna-primary);
+}
+
+a:hover {
+  color: var(--dsna-chart-1);
+}
+
+/* App shell navigation */
+.app-navbar {
+  background-color: var(--dsna-surface-bright);
+  border-bottom: 1px solid var(--dsna-stroke-default);
+  font-family: var(--dsna-font-sans);
+  padding-block: 6px;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.6%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.app-navbar .navbar-brand {
+  color: var(--dsna-on-surface);
+  font-weight: var(--dsna-weight-medium);
+  letter-spacing: -0.01em;
+}
+
+.app-navbar .navbar-brand:hover {
+  color: var(--dsna-primary);
+}
+
+.app-navbar .navbar-nav {
+  gap: 2px;
+}
+
+.app-navbar .nav-link {
+  color: var(--dsna-on-surface-variant);
+  border-radius: var(--dsna-radius-full);
+  padding: 6px 14px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+  color: var(--dsna-on-surface);
+  background-color: var(--dsna-surface-container-high);
+}
+
+.app-navbar .navbar-toggler {
+  border: 1px solid var(--dsna-stroke-default);
+  border-radius: var(--dsna-radius-full);
+  padding: 6px 10px;
+}
+
+.app-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 2px var(--dsna-accent-container);
+}
+
+html.dark-mode .app-navbar,
+:root[data-bs-theme='dark'] .app-navbar {
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }

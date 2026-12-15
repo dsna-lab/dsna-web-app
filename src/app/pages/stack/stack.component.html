@@ -76,9 +76,14 @@
   </section>
 
   <section class="stack-panel dsna-panel" aria-label="Stack visualization">
+    <p class="dsna-panel-caption dsna-eyebrow">Stack &middot; top highlighted</p>
     <div class="stack-visual">
       <div class="stack-column">
-        <div *ngFor="let item of state.slice().reverse(); let i = index" class="stack-element">
+        <div
+          *ngFor="let item of state.slice().reverse(); let i = index"
+          class="stack-element"
+          [appFlashOnChange]="item"
+        >
           {{ item }}
         </div>
         <p class="dsna-empty empty-stack" *ngIf="state.length === 0">Stack is empty.</p>

@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { QueueVisualizationService, StateResponse } from '../../services/queue-visualization.service';
+import { FlashOnChangeDirective } from '../../directives/flash-on-change.directive';
 
 @Component({
   selector: 'app-queue',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FlashOnChangeDirective],
   templateUrl: './queue.component.html',
   styleUrl: './queue.component.css'
 })

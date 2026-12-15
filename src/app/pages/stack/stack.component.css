@@ -26,6 +26,7 @@
 }
 
 .stack-element {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,6 +52,23 @@
   border-color: var(--dsna-primary);
   background-color: var(--dsna-accent-container);
   box-shadow: inset 0 0 0 1px var(--dsna-primary);
+}
+
+.stack-element:last-child::after {
+  content: 'top';
+  position: absolute;
+  right: var(--dsna-space-s);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--dsna-font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--dsna-primary);
+}
+
+.stack-element.dsna-flash {
+  animation: dsna-flash 0.7s var(--dsna-ease-emphasized);
 }
 
 .empty-stack {

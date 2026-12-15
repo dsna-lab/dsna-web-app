@@ -8,7 +8,7 @@
 .queue-visual {
   display: flex;
   justify-content: center;
-  padding: var(--dsna-space-l) 0;
+  padding: var(--dsna-space-s) 0;
 }
 
 .queue-container {
@@ -18,7 +18,7 @@
   width: 100%;
   max-width: 100%;
   min-height: 104px;
-  padding: var(--dsna-space-l);
+  padding: var(--dsna-space-3xl) var(--dsna-space-l) var(--dsna-space-l);
   border: 1px solid var(--dsna-stroke-default);
   border-radius: var(--dsna-radius-xl);
   background-color: var(--dsna-surface-dim);
@@ -27,6 +27,7 @@
 }
 
 .queue-element {
+  position: relative;
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -52,12 +53,55 @@
 .queue-element:last-child {
   border: 1.8px solid var(--dsna-positive);
   background-color: var(--dsna-positive-container);
+  color: var(--dsna-on-positive-container);
 }
 
 .queue-element:first-child,
 .queue-element:only-child {
   border: 1.8px solid var(--dsna-primary);
   background-color: var(--dsna-accent-container);
+  color: var(--dsna-on-surface);
+}
+
+.queue-element:first-child::after {
+  content: 'front';
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--dsna-font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--dsna-primary);
+  white-space: nowrap;
+}
+
+.queue-element:last-child::before {
+  content: 'rear';
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--dsna-font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--dsna-positive);
+  white-space: nowrap;
+}
+
+.queue-element:only-child::before {
+  content: 'front / rear';
+  color: var(--dsna-on-surface-variant);
+}
+
+.queue-element:only-child::after {
+  content: none;
+}
+
+.queue-element.dsna-flash {
+  animation: dsna-flash 0.7s var(--dsna-ease-emphasized);
 }
 
 .empty-queue {

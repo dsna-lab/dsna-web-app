@@ -2,5 +2,7 @@
 .page-container {
     text-align: center;
     margin-top: 50px;
-    font-family: Arial, sans-serif;
+    padding: 0 var(--dsna-space-l);
+    font-family: var(--dsna-font-sans);
+    color: var(--dsna-on-surface);
 }

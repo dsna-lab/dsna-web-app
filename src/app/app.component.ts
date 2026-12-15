@@ -66,12 +66,16 @@ export class AppComponent implements OnInit {
 
   updateMode() {
     if (isPlatformBrowser(this.platformId)) {
+      const root = document.documentElement;
+      const theme = this.isDarkMode ? 'dark' : 'light';
+      this.renderer.setAttribute(root, 'data-theme', theme);
+      this.renderer.setAttribute(root, 'data-bs-theme', theme);
       if (this.isDarkMode) {
         this.renderer.addClass(document.body, 'dark-mode');
-        this.renderer.addClass(document.documentElement, 'dark-mode');
+        this.renderer.addClass(root, 'dark-mode');
       } else {
         this.renderer.removeClass(document.body, 'dark-mode');
-        this.renderer.removeClass(document.documentElement, 'dark-mode');
+        this.renderer.removeClass(root, 'dark-mode');
       }
     }
   }

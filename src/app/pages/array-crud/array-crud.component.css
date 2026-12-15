@@ -12,6 +12,11 @@
   box-sizing: border-box;
 }
 
+.array-caption {
+  margin: 0 0 var(--dsna-space-m);
+  text-align: left;
+}
+
 .array-row {
   display: flex;
   flex-wrap: wrap;
@@ -19,6 +24,7 @@
   justify-content: center;
   gap: var(--dsna-space-m);
   min-height: 96px;
+  padding-top: var(--dsna-space-xl);
 }
 
 .array-cell {
@@ -28,12 +34,13 @@
   justify-content: center;
   width: 64px;
   min-height: 72px;
-  padding: var(--dsna-space-l) var(--dsna-space-s) var(--dsna-space-s);
+  padding: var(--dsna-space-m) var(--dsna-space-s);
   border: 1px solid var(--dsna-stroke-default);
   border-radius: var(--dsna-radius-m);
   background-color: var(--dsna-surface-dim);
   color: var(--dsna-on-surface);
   box-sizing: border-box;
+  animation: dsna-cell-in var(--dsna-duration-move) var(--dsna-ease-emphasized);
   transition:
     background-color var(--dsna-duration-shape) var(--dsna-ease-standard),
     border-color var(--dsna-duration-shape) var(--dsna-ease-standard),
@@ -42,20 +49,25 @@
 }
 
 .array-cell:hover {
-  border-color: var(--dsna-outline);
-  background-color: var(--dsna-surface-container-high);
+  border-color: var(--dsna-primary);
+  background-color: var(--dsna-accent-container);
   box-shadow: var(--dsna-elevation-1);
   transform: translateY(-2px);
 }
 
+.array-cell.dsna-flash {
+  animation: dsna-flash 0.7s var(--dsna-ease-emphasized);
+}
+
 .index {
   position: absolute;
-  top: var(--dsna-space-xs);
+  top: calc(-1 * var(--dsna-space-xl));
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--dsna-font-mono);
   font-size: var(--dsna-text-body-s);
   line-height: 16px;
+  font-variation-settings: 'wght' 450, 'MONO' 1;
   color: var(--dsna-on-surface-variant);
   font-variant-numeric: tabular-nums;
 }
@@ -65,8 +77,8 @@
   font-size: var(--dsna-text-body-l);
   font-weight: var(--dsna-weight-medium);
   line-height: var(--dsna-leading-body-l);
-  color: var(--dsna-on-surface);
   font-variant-numeric: tabular-nums;
+  color: var(--dsna-on-surface);
 }
 
 .array-legend .legend-swatch--cell {
@@ -77,4 +89,16 @@
 
 .array-legend .legend-swatch--index {
   background-color: var(--dsna-chart-1);
+}
+
+@keyframes dsna-cell-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

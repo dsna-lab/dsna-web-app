@@ -73,6 +73,10 @@
   --dsna-accent: #9dd2ff;
   --dsna-accent-container: #dcf1ff;
   --dsna-primary: #3186ff;
+  --dsna-on-primary: #ffffff;
+  --dsna-surface-accent: #eef6ff;
+  --dsna-on-positive-container: #00311f;
+  --dsna-on-error-container: #5c0000;
   --dsna-outline: #727676;
   --dsna-stroke-default: #e3e3e3;
 
@@ -127,6 +131,10 @@ body.dark-mode {
   --dsna-accent: #1f3b9b;
   --dsna-accent-container: #192967;
   --dsna-primary: #9dd2ff;
+  --dsna-on-primary: #192967;
+  --dsna-surface-accent: #14204f;
+  --dsna-on-positive-container: #0ebc5f;
+  --dsna-on-error-container: #ff4c45;
   --dsna-outline: #9a9b9c;
   --dsna-stroke-default: #2d2f38;
 
@@ -233,6 +241,7 @@ body.dark-mode {
   font-size: var(--dsna-text-body-s);
   font-style: italic;
   line-height: var(--dsna-leading-body-s);
+  font-variation-settings: 'wght' 420, 'MONO' 1;
   color: var(--dsna-on-surface-variant);
 }
 
@@ -242,6 +251,7 @@ body.dark-mode {
   font-size: var(--dsna-text-title);
   font-weight: var(--dsna-weight-regular);
   line-height: var(--dsna-leading-title);
+  font-variation-settings: 'wght' 350, 'wdth' 100, 'opsz' 28;
   color: var(--dsna-on-surface);
 }
 
@@ -284,8 +294,38 @@ body.dark-mode {
   font-family: var(--dsna-font-mono);
   font-size: var(--dsna-text-body-m);
   line-height: var(--dsna-leading-body-m);
+  font-variation-settings: 'wght' 500, 'MONO' 1;
   color: var(--dsna-on-surface);
   font-variant-numeric: tabular-nums;
+}
+
+.dsna-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--dsna-radius-full);
+}
+
+.dsna-dot--accent {
+  background-color: var(--dsna-chart-1);
+}
+
+.dsna-dot--primary {
+  background-color: var(--dsna-primary);
+}
+
+.dsna-dot--positive {
+  background-color: var(--dsna-positive);
+}
+
+.dsna-dot--error {
+  background-color: var(--dsna-error);
+}
+
+.dsna-panel-caption {
+  margin: 0 0 var(--dsna-space-s);
+  text-align: left;
 }
 
 .dsna-btn {
@@ -355,6 +395,10 @@ body.dark-mode {
 
 .dsna-btn--ghost:hover {
   background-color: var(--dsna-surface-container-high);
+}
+
+.dsna-btn--danger {
+  color: var(--dsna-error);
 }
 
 .dsna-btn--small {
@@ -526,6 +570,20 @@ body.dark-mode {
 ::-webkit-scrollbar-thumb {
   background-color: var(--dsna-scrollbar-thumb);
   border-radius: var(--dsna-radius-full);
+}
+
+@keyframes dsna-flash {
+  0% {
+    box-shadow: 0 0 0 2px var(--dsna-accent-container), 0 0 0 3px var(--dsna-primary);
+  }
+
+  100% {
+    box-shadow: 0 0 0 2px transparent, 0 0 0 3px transparent;
+  }
+}
+
+.dsna-flash {
+  animation: dsna-flash 0.7s var(--dsna-ease-emphasized);
 }
 
 @media (prefers-reduced-motion: reduce) {

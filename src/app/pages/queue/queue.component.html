@@ -76,9 +76,10 @@
   </section>
 
   <section class="queue-panel dsna-panel" aria-label="Queue visualization">
+    <p class="dsna-panel-caption dsna-eyebrow">Queue &middot; front left, rear right</p>
     <div class="queue-visual">
       <div class="queue-container">
-        <div *ngFor="let item of state" class="queue-element">
+        <div *ngFor="let item of state" class="queue-element" [appFlashOnChange]="item">
           {{ item }}
         </div>
         <p class="dsna-empty empty-queue" *ngIf="state.length === 0">Queue is empty.</p>

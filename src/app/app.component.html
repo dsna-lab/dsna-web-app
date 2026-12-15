@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg bg-primary navbar-dark">
+<nav class="navbar navbar-expand-lg app-navbar">
   <div class="container-fluid">
     <a class="navbar-brand" routerLink="/">DSA Visualizer</a>
     <button
@@ -14,7 +14,7 @@
     </button>
     <div class="collapse navbar-collapse" id="appNav">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
         <li class="nav-item"><a class="nav-link" routerLink="/about">About</a></li>
         <li class="nav-item"><a class="nav-link" routerLink="/contact">Contact</a></li>
         <li class="nav-item"><a class="nav-link" routerLink="/array-crud">Array</a></li>
@@ -22,10 +22,10 @@
         <li class="nav-item"><a class="nav-link" routerLink="/queue">Queue</a></li>
       </ul>
       <div class="d-flex align-items-center gap-2">
-        <button *ngIf="!isLoggedIn" class="btn btn-light btn-sm" routerLink="/login">Login</button>
-        <button *ngIf="!isLoggedIn" class="btn btn-outline-light btn-sm" routerLink="/register">Register</button>
-        <button *ngIf="isLoggedIn" class="btn btn-danger btn-sm" (click)="logout()">Logout</button>
-        <button class="btn btn-outline-light btn-sm" (click)="toggleMode()">
+        <button *ngIf="!isLoggedIn" type="button" class="dsna-btn dsna-btn--small dsna-btn--tonal" routerLink="/login">Login</button>
+        <button *ngIf="!isLoggedIn" type="button" class="dsna-btn dsna-btn--small dsna-btn--accent" routerLink="/register">Register</button>
+        <button *ngIf="isLoggedIn" type="button" class="dsna-btn dsna-btn--small dsna-btn--ghost dsna-btn--danger" (click)="logout()">Logout</button>
+        <button type="button" class="dsna-btn dsna-btn--small dsna-btn--ghost" (click)="toggleMode()">
           {{ isDarkMode ? 'Light' : 'Dark' }} Mode
         </button>
       </div>
