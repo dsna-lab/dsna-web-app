@@ -1,0 +1,104 @@
+.array-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dsna-space-s);
+  padding: var(--dsna-space-l) var(--dsna-space-m) var(--dsna-space-m);
+}
+
+.array-container {
+  width: 100%;
+  padding: var(--dsna-space-xl) var(--dsna-space-m) var(--dsna-space-s);
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.array-caption {
+  margin: 0 0 var(--dsna-space-m);
+  text-align: left;
+}
+
+.array-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--dsna-space-m);
+  min-height: 96px;
+  padding-top: var(--dsna-space-xl);
+}
+
+.array-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  min-height: 72px;
+  padding: var(--dsna-space-m) var(--dsna-space-s);
+  border: 1px solid var(--dsna-stroke-default);
+  border-radius: var(--dsna-radius-m);
+  background-color: var(--dsna-surface-dim);
+  color: var(--dsna-on-surface);
+  box-sizing: border-box;
+  animation: dsna-cell-in var(--dsna-duration-move) var(--dsna-ease-emphasized);
+  transition:
+    background-color var(--dsna-duration-shape) var(--dsna-ease-standard),
+    border-color var(--dsna-duration-shape) var(--dsna-ease-standard),
+    box-shadow var(--dsna-duration-shape) var(--dsna-ease-standard),
+    transform var(--dsna-duration-shape) var(--dsna-ease-standard);
+}
+
+.array-cell:hover {
+  border-color: var(--dsna-primary);
+  background-color: var(--dsna-accent-container);
+  box-shadow: var(--dsna-elevation-1);
+  transform: translateY(-2px);
+}
+
+.array-cell.dsna-flash {
+  animation: dsna-flash 0.7s var(--dsna-ease-emphasized);
+}
+
+.index {
+  position: absolute;
+  top: calc(-1 * var(--dsna-space-xl));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--dsna-font-mono);
+  font-size: var(--dsna-text-body-s);
+  line-height: 16px;
+  font-variation-settings: 'wght' 450, 'MONO' 1;
+  color: var(--dsna-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.value {
+  font-family: var(--dsna-font-sans);
+  font-size: var(--dsna-text-body-l);
+  font-weight: var(--dsna-weight-medium);
+  line-height: var(--dsna-leading-body-l);
+  font-variant-numeric: tabular-nums;
+  color: var(--dsna-on-surface);
+}
+
+.array-legend .legend-swatch--cell {
+  border: 1px solid var(--dsna-stroke-default);
+  border-radius: var(--dsna-radius-xs);
+  background-color: var(--dsna-surface-dim);
+}
+
+.array-legend .legend-swatch--index {
+  background-color: var(--dsna-chart-1);
+}
+
+@keyframes dsna-cell-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

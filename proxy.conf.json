@@ -1,29 +1,35 @@
 {
     "/login": {
-      "target": "http://localhost:8080",
+      "target": "http://core-service:8080",
       "secure": false,
       "logLevel": "debug",
       "changeOrigin": true
     },
     "/register": {
-      "target": "http://localhost:8080",
+      "target": "http://core-service:8080",
       "secure": false,
       "logLevel": "debug",
       "changeOrigin": true
     },
     "/logout": {
-      "target": "http://localhost:8080",
+      "target": "http://core-service:8080",
       "secure": false,
       "logLevel": "debug",
       "changeOrigin": true
     },
     "/api": {
-      "target": "http://localhost:8080",
+      "target": "http://core-service:8080",
       "secure": false,
       "logLevel": "debug",
       "changeOrigin": true,
       "pathRewrite": {
         "^/api": "/api"
       }
+    },
+    "/vis-api": {
+      "target": "http://visualization-service:8081",
+      "secure": false,
+      "logLevel": "debug",
+      "changeOrigin": true
     }
   }

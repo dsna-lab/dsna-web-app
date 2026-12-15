@@ -1,0 +1,132 @@
+<div class="vis-container">
+  <header class="vis-header">
+    <div class="vis-header__text">
+      <p class="dsna-eyebrow">Index &rarr; value</p>
+      <h2 class="dsna-title">Array Visualization</h2>
+    </div>
+  </header>
+
+  <section class="dsna-panel dsna-panel--dim dsna-status" aria-live="polite">
+    <div class="dsna-status__top">
+      <span class="dsna-badge" [class.dsna-badge--active]="loading">
+        {{ loading ? 'Working' : 'Ready' }}
+      </span>
+      <div class="dsna-metrics">
+        <span class="dsna-metric">Size <span class="dsna-metric__value">{{ state.length }}</span></span>
+      </div>
+    </div>
+    <p *ngIf="serverMessage" class="dsna-status__line">{{ serverMessage }}</p>
+    <p *ngIf="errorMessage" class="dsna-status__line dsna-status__line--error">{{ errorMessage }}</p>
+    <p *ngIf="!serverMessage && !errorMessage" class="dsna-status__line dsna-status__line--idle">
+      Initialize an array or read the current state.
+    </p>
+  </section>
+
+  <section class="controls dsna-panel" aria-label="Array controls">
+    <div class="controls__row">
+      <div class="controls__group">
+        <label class="dsna-label" for="array-input">Initial array</label>
+        <input
+          id="array-input"
+          class="dsna-input controls__input--array"
+          type="text"
+          [(ngModel)]="arrayInput"
+          placeholder="4, 9, 1, 7"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--accent dsna-btn--small"
+          (click)="createArray()"
+          [disabled]="loading"
+        >Initialize</button>
+      </div>
+    </div>
+
+    <div class="controls__row">
+      <div class="controls__group">
+        <label class="dsna-label" for="update-index">Index</label>
+        <input
+          id="update-index"
+          class="dsna-input controls__input--number"
+          type="number"
+          [(ngModel)]="updateIndex"
+          placeholder="0"
+        >
+        <label class="dsna-label" for="update-value">Value</label>
+        <input
+          id="update-value"
+          class="dsna-input controls__input--number"
+          type="number"
+          [(ngModel)]="updateValue"
+          placeholder="0"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--tonal dsna-btn--small"
+          (click)="updateArrayValue()"
+          [disabled]="loading"
+        >Update</button>
+      </div>
+
+      <div class="controls__group">
+        <label class="dsna-label" for="delete-index">Index</label>
+        <input
+          id="delete-index"
+          class="dsna-input controls__input--number"
+          type="number"
+          [(ngModel)]="deleteIndex"
+          placeholder="0"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--ghost dsna-btn--small"
+          (click)="deleteArrayValue()"
+          [disabled]="loading"
+        >Delete</button>
+      </div>
+
+      <div class="controls__group">
+        <label class="dsna-label" for="add-value">Value</label>
+        <input
+          id="add-value"
+          class="dsna-input controls__input--number"
+          type="number"
+          [(ngModel)]="addValue"
+          placeholder="0"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--tonal dsna-btn--small"
+          (click)="addArrayValue()"
+          [disabled]="loading"
+        >Add to end</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="array-panel dsna-panel" aria-label="Array visualization">
+    <div class="array-container">
+      <p class="array-caption dsna-eyebrow">Array index / value</p>
+      <div class="array-row">
+        <div
+          *ngFor="let value of state; index as i; trackBy: trackByIndex"
+          class="array-cell"
+          [appFlashOnChange]="value"
+        >
+          <div class="index">{{ i }}</div>
+          <div class="value">{{ value }}</div>
+        </div>
+        <p class="dsna-empty" *ngIf="state.length === 0">Array is empty.</p>
+      </div>
+    </div>
+
+    <div class="array-legend dsna-legend" aria-hidden="true">
+      <span class="dsna-legend__entry">
+        <span class="dsna-legend__swatch legend-swatch--cell"></span>value
+      </span>
+      <span class="dsna-legend__entry">
+        <span class="dsna-legend__swatch legend-swatch--index"></span>index
+      </span>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,102 @@
+<div class="vis-container">
+  <header class="vis-header">
+    <div class="vis-header__text">
+      <p class="dsna-eyebrow">LIFO &middot; Stack</p>
+      <h2 class="dsna-title">Stack Visualization</h2>
+    </div>
+  </header>
+
+  <section class="dsna-panel dsna-panel--dim dsna-status" aria-live="polite">
+    <div class="dsna-status__top">
+      <span class="dsna-badge" [class.dsna-badge--active]="loading">
+        {{ loading ? 'Working' : 'Ready' }}
+      </span>
+      <div class="dsna-metrics">
+        <span class="dsna-metric">Size <span class="dsna-metric__value">{{ state.length }}</span></span>
+      </div>
+    </div>
+    <p *ngIf="serverMessage" class="dsna-status__line">{{ serverMessage }}</p>
+    <p *ngIf="errorMessage" class="dsna-status__line dsna-status__line--error">{{ errorMessage }}</p>
+    <p *ngIf="!serverMessage && !errorMessage" class="dsna-status__line dsna-status__line--idle">
+      Initialize a stack, then push or pop values.
+    </p>
+  </section>
+
+  <section class="controls dsna-panel" aria-label="Stack controls">
+    <div class="controls__row">
+      <div class="controls__group">
+        <label class="dsna-label" for="stack-initial">Initial stack</label>
+        <input
+          id="stack-initial"
+          class="dsna-input controls__input--array"
+          type="text"
+          [(ngModel)]="initialInput"
+          placeholder="4, 9, 1, 7"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--accent dsna-btn--small"
+          (click)="initialize()"
+          [disabled]="loading"
+        >Initialize</button>
+      </div>
+
+      <div class="controls__group">
+        <label class="dsna-label" for="stack-value">Value</label>
+        <input
+          id="stack-value"
+          class="dsna-input controls__input--number"
+          type="number"
+          [(ngModel)]="inputValue"
+          placeholder="0"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--accent dsna-btn--small"
+          (click)="push()"
+          [disabled]="loading"
+        >Push</button>
+      </div>
+
+      <div class="controls__group">
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--ghost dsna-btn--small"
+          (click)="pop()"
+          [disabled]="loading"
+        >Pop</button>
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--tonal dsna-btn--small"
+          (click)="peek()"
+          [disabled]="loading"
+        >Peek</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-panel dsna-panel" aria-label="Stack visualization">
+    <p class="dsna-panel-caption dsna-eyebrow">Stack &middot; top highlighted</p>
+    <div class="stack-visual">
+      <div class="stack-column">
+        <div
+          *ngFor="let item of state.slice().reverse(); let i = index"
+          class="stack-element"
+          [appFlashOnChange]="item"
+        >
+          {{ item }}
+        </div>
+        <p class="dsna-empty empty-stack" *ngIf="state.length === 0">Stack is empty.</p>
+      </div>
+    </div>
+
+    <div class="stack-legend dsna-legend" aria-hidden="true">
+      <span class="dsna-legend__entry">
+        <span class="dsna-legend__swatch legend-swatch--top"></span>top of stack
+      </span>
+      <span class="dsna-legend__entry">
+        <span class="dsna-legend__swatch legend-swatch--item"></span>value
+      </span>
+    </div>
+  </section>
+</div>

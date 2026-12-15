@@ -2,6 +2,21 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
 
+## Fonts
+
+The UI uses **Google Sans Flex** (sans) and **Google Sans Code** (mono). They are
+self-hosted through npm via Fontsource, so the app makes no external font CDN
+requests at runtime.
+
+- Packages: `@fontsource-variable/google-sans-flex`, `@fontsource-variable/google-sans-code`
+- Imported in `src/styles.css` (`opsz.css` and `wght.css`, variable weight range 300–700+)
+- Family tokens live in `src/theme.css` (`--dsna-font-sans`, `--dsna-font-mono`)
+- Both fonts are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org)
+
+To change a font, install another Fontsource package, import its CSS in
+`src/styles.css`, and update the `--dsna-font-*` token with the family name
+declared in that package's CSS (variable packages usually append ` Variable`).
+
 ## Development server
 
 To start a local development server, run:
