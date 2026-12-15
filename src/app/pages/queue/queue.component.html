@@ -1,35 +1,100 @@
 <div class="vis-container">
-  <h2>Queue Visualization</h2>
-  <div class="controls">
-    <div class="input-group">
-      <label>Initial Queue:</label>
-      <input type="text" [(ngModel)]="initialInput" placeholder="4, 9, 1, 7">
-      <button (click)="initialize()" [disabled]="loading">Initialize</button>
+  <header class="vis-header">
+    <div class="vis-header__text">
+      <p class="dsna-eyebrow">FIFO &middot; Queue</p>
+      <h2 class="dsna-title">Queue Visualization</h2>
     </div>
-    <div class="actions">
-      <div class="action-item">
-        <label>Value:</label>
-        <input type="number" [(ngModel)]="inputValue" placeholder="Val">
-        <button (click)="enqueue()" [disabled]="loading">Enqueue</button>
-      </div>
-      <div class="action-item">
-        <button (click)="dequeue()" [disabled]="loading">Dequeue</button>
-        <button (click)="peek()" [disabled]="loading">Peek</button>
-      </div>
-    </div>
-  </div>
+  </header>
 
-  <div class="message-area">
-    <p *ngIf="serverMessage" class="success">{{ serverMessage }}</p>
-    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
-  </div>
-
-  <div class="queue-visual">
-    <div class="queue-container">
-      <div *ngFor="let item of state" class="queue-element">
-        {{ item }}
+  <section class="dsna-panel dsna-panel--dim dsna-status" aria-live="polite">
+    <div class="dsna-status__top">
+      <span class="dsna-badge" [class.dsna-badge--active]="loading">
+        {{ loading ? 'Working' : 'Ready' }}
+      </span>
+      <div class="dsna-metrics">
+        <span class="dsna-metric">Size <span class="dsna-metric__value">{{ state.length }}</span></span>
       </div>
-      <div *ngIf="state.length === 0" class="empty-queue">Queue is Empty</div>
     </div>
-  </div>
+    <p *ngIf="serverMessage" class="dsna-status__line">{{ serverMessage }}</p>
+    <p *ngIf="errorMessage" class="dsna-status__line dsna-status__line--error">{{ errorMessage }}</p>
+    <p *ngIf="!serverMessage && !errorMessage" class="dsna-status__line dsna-status__line--idle">
+      Initialize a queue, then enqueue or dequeue values.
+    </p>
+  </section>
+
+  <section class="controls dsna-panel" aria-label="Queue controls">
+    <div class="controls__row">
+      <div class="controls__group">
+        <label class="dsna-label" for="queue-initial">Initial queue</label>
+        <input
+          id="queue-initial"
+          class="dsna-input controls__input--array"
+          type="text"
+          [(ngModel)]="initialInput"
+          placeholder="4, 9, 1, 7"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--accent dsna-btn--small"
+          (click)="initialize()"
+          [disabled]="loading"
+        >Initialize</button>
+      </div>
+
+      <div class="controls__group">
+        <label class="dsna-label" for="queue-value">Value</label>
+        <input
+          id="queue-value"
+          class="dsna-input controls__input--number"
+          type="number"
+          [(ngModel)]="inputValue"
+          placeholder="0"
+        >
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--accent dsna-btn--small"
+          (click)="enqueue()"
+          [disabled]="loading"
+        >Enqueue</button>
+      </div>
+
+      <div class="controls__group">
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--ghost dsna-btn--small"
+          (click)="dequeue()"
+          [disabled]="loading"
+        >Dequeue</button>
+        <button
+          type="button"
+          class="dsna-btn dsna-btn--tonal dsna-btn--small"
+          (click)="peek()"
+          [disabled]="loading"
+        >Peek</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="queue-panel dsna-panel" aria-label="Queue visualization">
+    <div class="queue-visual">
+      <div class="queue-container">
+        <div *ngFor="let item of state" class="queue-element">
+          {{ item }}
+        </div>
+        <p class="dsna-empty empty-queue" *ngIf="state.length === 0">Queue is empty.</p>
+      </div>
+    </div>
+
+    <div class="queue-legend dsna-legend" aria-hidden="true">
+      <span class="dsna-legend__entry">
+        <span class="dsna-legend__swatch legend-swatch--front"></span>front
+      </span>
+      <span class="dsna-legend__entry">
+        <span class="dsna-legend__swatch legend-swatch--rear"></span>rear
+      </span>
+      <span class="dsna-legend__entry">
+        <span class="dsna-legend__swatch legend-swatch--value"></span>value
+      </span>
+    </div>
+  </section>
 </div>
