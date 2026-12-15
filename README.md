@@ -17,6 +17,48 @@ To change a font, install another Fontsource package, import its CSS in
 `src/styles.css`, and update the `--dsna-font-*` token with the family name
 declared in that package's CSS (variable packages usually append ` Variable`).
 
+## Dependencies
+
+Everything is installed with `npm install`, bundled by `ng build`, and served
+from our own origin. No CDN is used at runtime.
+
+- `bootstrap@5.3.3` — layout/utility CSS and collapse JS, wired in `angular.json`
+- `@popperjs/core` — positioning engine required by Bootstrap and ng-bootstrap
+- `@ng-bootstrap/ng-bootstrap@18` — Angular-native Bootstrap widgets (v18 supports Angular 19 + Bootstrap 5.3)
+- `@angular/localize` — peer dependency of ng-bootstrap 18, pinned to the same 19.2.x as Angular
+
+Bootstrap's CSS is listed before `src/styles.css` so the theme overrides still
+win. The `bootstrap.bundle.min.js` global script keeps the existing navbar's
+`data-bs-toggle` collapse working; it already contains Popper.
+
+### ng-bootstrap vs. the Bootstrap JS bundle
+
+The navbar uses Bootstrap's data attributes (`data-bs-toggle`) handled by the
+global bundle. ng-bootstrap instead provides Angular components/directives where
+template state is controlled by Angular. A minimal standalone example:
+
+```ts
+import { Component } from '@angular/core';
+import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
+
+@Component({
+  selector: 'app-collapse-demo',
+  standalone: true,
+  imports: [NgbCollapseModule],
+  template: `
+    <button type="button" class="btn btn-outline-primary" (click)="collapsed = !collapsed">
+      Toggle
+    </button>
+    <div [ngbCollapse]="collapsed">Collapsible content</div>
+  `,
+})
+export class CollapseDemoComponent {
+  collapsed = true;
+}
+```
+
+This is only an illustration; no real component imports ng-bootstrap yet.
+
 ## Development server
 
 To start a local development server, run:
